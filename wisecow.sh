@@ -12,7 +12,6 @@ get_api() {
 }
 
 handleRequest() {
-    # 1) Process the request
 	get_api
 	mod=`fortune`
 
@@ -22,7 +21,7 @@ Content-Type: text/html
 
 <pre>`cowsay $mod`</pre>
 EOF
-
+}
 
 prerequisites() {
 	command -v cowsay >/dev/null 2>&1 &&
