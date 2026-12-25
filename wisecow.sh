@@ -17,12 +17,12 @@ handleRequest() {
 	mod=`fortune`
 
 cat <<EOF > $RSPFILE
-HTTP/1.1 200
-
+HTTP/1.1 200 OK
+Content-Type: text/html
 
 <pre>`cowsay $mod`</pre>
 EOF
-}
+
 
 prerequisites() {
 	command -v cowsay >/dev/null 2>&1 &&
