@@ -142,3 +142,23 @@ chmod +x scripts/app_health_checker.sh
 
 **Verification Screenshot:**
 ![Application Health Script](screenshots/08-app-health-script.png)
+---
+
+## Challenges Faced & Troubleshooting
+
+1. **Missing `cowsay` & `fortune` in Container `PATH`:**
+   - *Issue:* Running the container initially failed with `Install prerequisites.` because Ubuntu installs `cowsay` and `fortune` inside `/usr/games`, which is excluded from the default non-interactive `PATH`.
+   - *Fix:* Added `ENV PATH="/usr/games:${PATH}"` in the `Dockerfile` so `wisecow.sh` locates both binaries cleanly.
+
+2. **Browser Rendering Raw `<pre>` Tags:**
+   - *Issue:* The upstream `wisecow.sh` sends `HTTP/1.1 200` without a `Content-Type` header, causing modern browsers to render `<pre>` tags as literal plain text.
+   - *Fix:* Added `Content-Type: text/html` to the HTTP response headers in `wisecow.sh` so browsers render the ASCII cow properly.
+
+3. **TLS Termination & Self-Signed Certificate Verification:**
+   - *Issue:* Exposing the service securely over HTTPS required terminating TLS before traffic reached the plain HTTP container on port `4499`.
+   - *Fix:* Generated a 2048-bit RSA certificate for `wisecow.local`, stored it in a Kubernetes TLS `Secret` (`wisecow-tls-secret`), removed local private keys from the repository, and verified `TLSv1.3` handshake using `curl --resolve`.
+
+4. **CI/CD Registry Authentication:**
+   - *Issue:* GitHub Actions initially failed Docker Hub authentication (`Username and password required`) prior to secret configuration.
+   - *Fix:* Configured encrypted repository secrets (`DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`) under GitHub Actions Secrets to authenticate and push dual-tagged (`latest` and commit SHA) images securely.
+
