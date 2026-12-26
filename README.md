@@ -89,8 +89,10 @@ kubectl apply -f k8s/ingress.yaml
 curl -vk --resolve wisecow.local:8443:127.0.0.1 https://wisecow.local:8443
 ```
 
-**Verification Screenshot:**
+**Verification Screenshots:**
 ![HTTPS TLS Handshake](screenshots/05-tls-https-curl.png)
+![HTTPS TLS Cow Response](screenshots/05-tls-https-curl2.png)
+
 
 ---
 
