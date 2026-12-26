@@ -27,6 +27,34 @@ flowchart TD
 ```
 
 ---
+## How to Run
+
+### 1. Run with Docker
+```bash
+docker build -t srimathi31/wisecow:latest .
+docker run -d -p 4499:4499 --name wisecow srimathi31/wisecow:latest
+```
+Open in browser: `http://localhost:4499`
+
+### 2. Deploy on Kubernetes
+```bash
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+kubectl get pods
+kubectl get svc
+```
+Access using NodePort: `http://<Node-IP>:30080`
+
+### 3. Run Monitoring Scripts
+```bash
+# System Health Monitor
+chmod +x scripts/system_health_monitor.sh
+./scripts/system_health_monitor.sh
+
+# Application Health Checker
+chmod +x scripts/app_health_checker.sh
+./scripts/app_health_checker.sh http://localhost:4499
+```
 
 ## Problem Statement 1: Wisecow Containerisation & Kubernetes Deployment
 
