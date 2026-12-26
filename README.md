@@ -99,9 +99,8 @@ curl -vk --resolve wisecow.local:8443:127.0.0.1 https://wisecow.local:8443
 Automate Docker image build and push on every commit using GitHub Actions, and outline Continuous Deployment.
 
 **What I Implemented:**
-- Created `.github/workflows/ci-cd.yml` triggered on pushes to `main`.
-- Configured encrypted GitHub Secrets (`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`) to build and push images tagged with `latest` and `${{ github.sha }}`.
-- For cloud Kubernetes clusters, a `kubectl set image` step authenticated via an encrypted `KUBECONFIG` secret performs automated rolling updates after each build.
+- **Continuous Integration (Implemented & Verified):** Created `.github/workflows/ci-cd.yml` triggered automatically on every push to `main`. It authenticates using encrypted GitHub Secrets (`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`), builds the Docker image, and pushes dual tags (`latest` and `${{ github.sha }}`) to Docker Hub.
+- **Continuous Deployment (Architecture Outlined for Cloud Clusters):** Because this assessment cluster runs inside a local `kind` environment without public inbound exposure, the automated `kubectl` deployment step is omitted from `ci-cd.yml`. In a cloud-hosted cluster (such as AWS EKS or GKE), adding a deploy job authenticated via an encrypted `KUBECONFIG` secret running `kubectl set image deployment/wisecow-deployment wisecow-container=$DOCKERHUB_USERNAME/wisecow:${{ github.sha }}` completes zero-downtime rolling updates.
 
 **Verification Screenshot:**
 ![GitHub Actions Workflow](screenshots/06-github-actions.png)
